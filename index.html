@@ -523,7 +523,7 @@ function render(){
     if(sortMode==='pri') return b.pri-a.pri || b.acc-a.acc;
     if(sortMode==='acc') return b.acc-a.acc || b.pri-a.pri;
     if(sortMode==='pay') return b.paynum-a.paynum || b.pri-a.pri;
-    if(sortMode==='new') return b.idx-a.idx;
+    if(sortMode==='new') return (tsOf(b)-tsOf(a)) || (b.idx-a.idx);
     return (a.n||'').localeCompare(b.n||'','ar');
   });
 
@@ -697,6 +697,24 @@ function setLang(l){
   document.querySelectorAll('#shLang button').forEach(x=>x.classList.toggle('on',x.dataset.l===l));
   document.getElementById('shLang').style.display='flex';
 }
+function tsOf(b){ if(!b||!b.posted) return 0; var t=Date.parse(b.posted); return isNaN(t)?0:t; }
+function relTime(b){
+  if(!b||!b.posted) return '';
+  var t=tsOf(b);
+  if(!t) return b.posted;
+  var d=Date.now()-t; if(d<0) d=0;
+  var m=Math.floor(d/60000);
+  if(m<1) return 'النهاردة';
+  if(m<60) return 'منذ '+m+' دقيقة';
+  var h=Math.floor(m/60);
+  if(h<24) return 'منذ '+h+' ساعة';
+  var dd=Math.floor(h/24);
+  if(dd===1) return 'من أمس';
+  if(dd<30) return 'منذ '+dd+' يوم';
+  var mo=Math.floor(dd/30);
+  if(mo<12) return 'منذ '+mo+' شهر';
+  return 'منذ '+Math.floor(mo/12)+' سنة';
+}
 function openSheet(b){
   cur=b;
   const av=document.getElementById('shAv');
@@ -711,7 +729,7 @@ function openSheet(b){
   if(b.req||b.sent||b.posted||b.platform){
     var meta='';
     if(b.platform) meta+='<div class="rl">المنصة</div><div class="rv">'+esc(b.platform)+'</div>';
-    if(b.posted)   meta+='<div class="rl">نُشرت</div><div class="rv">'+esc(b.posted)+'</div>';
+    if(b.posted)   meta+='<div class="rl">نُشرت</div><div class="rv">'+esc(relTime(b))+'</div>';
     rq.innerHTML='<div class="reqbox">'+meta+(b.req?'<div class="rl">المطلوب</div><div class="rv">'+esc(b.req)+'</div>':'')+(b.sent?'<div class="rl">اتبعت</div><div class="rv">'+esc(b.sent)+'</div>':'')+'</div>';
   } else { rq.innerHTML=''; }
   document.getElementById('shNote').innerHTML=b.note?'<div class="note"><span>⚠</span><span>'+esc(b.note)+'</span></div>':'';
