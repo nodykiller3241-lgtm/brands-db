@@ -246,6 +246,27 @@ body::before{content:"";position:fixed;top:-40%;left:50%;transform:translateX(-5
 .sp.p1,.sp.a1{background:rgba(224,168,92,.09);color:#C2A273}
 .sp.p2,.sp.a2{background:rgba(224,168,92,.19);color:#E7B776}
 .sp.p3,.sp.a3{background:rgba(111,207,151,.15);color:#6FCF97}
+
+/* ---------- سطح المكتب ---------- */
+@media (min-width:860px){
+  .wrap{max-width:1120px;margin:0 auto}
+  .hero > *,.stick > *{max-width:760px;margin-left:auto;margin-right:auto}
+  .seg{max-width:760px;margin-left:auto;margin-right:auto}
+  .qbar2{max-width:760px;margin-left:auto;margin-right:auto}
+  #meta{max-width:1120px;margin:0 auto}
+  .chips{justify-content:center}
+  #go{right:24px;bottom:110px}
+  .hero,.stick{max-width:1120px;margin:0 auto}
+  #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  #list .card{margin-bottom:0}
+  #bar{left:50%;right:auto;transform:translateX(-50%);width:min(1120px,100%);border-radius:18px 18px 0 0}
+  .bwrap{max-width:1120px;margin:0 auto}
+  #sheet{left:50%;right:auto;width:min(680px,94vw);transform:translate(-50%,102%);border-radius:26px 26px 0 0}
+  #sheet.on{transform:translate(-50%,0)}
+  #fsheet{left:50%;right:auto;width:min(560px,94vw);transform:translate(-50%,102%)}
+  #fsheet.on{transform:translate(-50%,0)}
+  #run{max-width:720px;margin:0 auto;left:50%;right:auto;transform:translateX(-50%)}
+}
 </style>
 </head>
 <body>
